@@ -1,25 +1,21 @@
 ﻿Console.CursorVisible = false;
 var screen = new Screen(80, 24);
 
-int cx = screen.Width / 2, cy = screen.Height / 2;
-const int Spokes = 12;
-double t = 0;
+const double CameraDistance = 4;
+double scale = screen.Height * 0.3;
 
-while (!Console.KeyAvailable)
+// project every vertex once then join them up along the edges
+var points = new (int X, int Y)[Shapes.CubeVertices.Length];
+for (int i = 0; i < points.Length; i++)
 {
-    screen.Clear();
-
-    for (int i = 0; i < Spokes; i++)
-    {
-        double angle = t + i * 2 * Math.PI / Spokes;
-        int ex = cx + (int)Math.Round(Math.Cos(angle) * 22);   // wider in x - console cells are tall
-        int ey = cy + (int)Math.Round(Math.Sin(angle) * 11);
-        screen.DrawLine(cx, cy, ex, ey, '.');
-    }
-
-    screen.Render();
-    Thread.Sleep(30);
-    t += 0.02;
+    Vec3 projected = Projector.Perspective(Shapes.CubeVertices[i], CameraDistance);
+    points[i] = Projector.ToScreen(projected, screen, scale);
 }
 
+screen.Clear();
+foreach (var (a, b) in Shapes.CubeEdges)
+    screen.DrawLine(points[a].X, points[a].Y, points[b].X, points[b].Y, '.');
+screen.Render();
+
+Console.ReadKey(intercept: true);   // wait for a key before exiting
 Console.CursorVisible = true;

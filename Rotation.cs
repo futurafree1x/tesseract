@@ -23,4 +23,24 @@ static class Rotation
         var (y, z) = Rotate(p.Y, p.Z, angle);
         return p with { Y = y, Z = z };
     }
+
+    /// <summary>
+    /// rotate a 4D point in one of the six planes
+    /// planes that involve W are the ones that make the tesseract seem to turn inside out
+    /// </summary>
+    public static Vec4 Rotate(Vec4 p, Plane plane, double angle)
+    {
+        switch (plane)
+        {
+            case Plane.XY: { var (x, y) = Rotate(p.X, p.Y, angle); return p with { X = x, Y = y }; }
+            case Plane.XZ: { var (x, z) = Rotate(p.X, p.Z, angle); return p with { X = x, Z = z }; }
+            case Plane.XW: { var (x, w) = Rotate(p.X, p.W, angle); return p with { X = x, W = w }; }
+            case Plane.YZ: { var (y, z) = Rotate(p.Y, p.Z, angle); return p with { Y = y, Z = z }; }
+            case Plane.YW: { var (y, w) = Rotate(p.Y, p.W, angle); return p with { Y = y, W = w }; }
+            case Plane.ZW: { var (z, w) = Rotate(p.Z, p.W, angle); return p with { Z = z, W = w }; }
+            default: throw new ArgumentOutOfRangeException(nameof(plane));
+        }
+    }
 }
+
+enum Plane { XY, XZ, XW, YZ, YW, ZW }

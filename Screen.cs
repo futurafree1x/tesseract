@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
+﻿using System.Text;
 
 /// <summary>
 /// grid of characters to draw into, then send to the console in one write
@@ -70,7 +67,7 @@ class Screen
             {
                 sb.Append(buffer[y, x]);
             }
-            sb.Append('\n');
+            if (y < Height - 1) sb.Append('\n');
         }
         Console.SetCursorPosition(0, 0);
         Console.Write(sb.ToString());

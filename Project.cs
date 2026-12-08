@@ -9,6 +9,12 @@ static class Projector
         return new Vec3(p.X * f, p.Y * f, p.Z);
     }
 
+    public static Vec3 Perspective(Vec4 p, double cameraDistance)
+    {
+        double f = cameraDistance / (cameraDistance - p.W);
+        return new Vec3(p.X * f, p.Y * f, p.Z * f);
+    }
+
     public const double CharAspect = 2.0;
 
     /// <summary>

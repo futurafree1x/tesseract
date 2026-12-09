@@ -12,18 +12,6 @@ static class Rotation
         return (a * c - b * s, a * s + b * c);
     }
 
-    public static Vec3 RotateXZ(Vec3 p, double angle)
-    {
-        var (x, z) = Rotate(p.X, p.Z, angle);
-        return p with { X = x, Z = z };
-    }
-
-    public static Vec3 RotateYZ(Vec3 p, double angle)
-    {
-        var (y, z) = Rotate(p.Y, p.Z, angle);
-        return p with { Y = y, Z = z };
-    }
-
     /// <summary>
     /// rotate a 4D point in one of the six planes
     /// planes that involve W are the ones that make the tesseract seem to turn inside out

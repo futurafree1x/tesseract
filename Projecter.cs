@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// turn 3D points into positions on the screen
+/// turn 4D to 3D to 2D to braille pixels
 /// </summary>
 static class Projector
 {
@@ -15,15 +15,10 @@ static class Projector
         return new Vec3(p.X * f, p.Y * f, p.Z * f);
     }
 
-    public const double CharAspect = 2.0;
-
-    /// <summary>
-    /// maps projected coordinates to a screen cell, with (0, 0) at the centre
-    /// </summary>
-    public static (int X, int Y) ToScreen(Vec3 p, Screen screen, double scale)
+    public static (int X, int Y) ToPixels(Vec3 p, BrailleScreen screen, double scale)
     {
-        int x = (int)Math.Round(screen.Width / 2.0 + p.X * scale * CharAspect);
-        int y = (int)Math.Round(screen.Height / 2.0 - p.Y * scale);   // screen y grows downwards
+        int x = (int)Math.Round(screen.PixelWidth / 2.0 + p.X * scale);
+        int y = (int)Math.Round(screen.PixelHeight / 2.0 - p.Y * scale);   // y grows downwards
         return (x, y);
     }
 }

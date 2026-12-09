@@ -8,8 +8,6 @@
 
 static class Shapes
 {
-    public static readonly Vec3[] CubeVertices = BuildCubeVertices();
-    public static readonly (int A, int B)[] CubeEdges = BuildEdges(3); // 12 edges
     public static readonly Vec4[] TesseractVertices = BuildTesseractVertices();
     public static readonly (int A, int B)[] TesseractEdges = BuildEdges(4);   // 32 edges
 
@@ -18,14 +16,6 @@ static class Shapes
         var vertices = new Vec4[16];
         for (int i = 0; i < vertices.Length; i++)
             vertices[i] = new Vec4(Sign(i, 0), Sign(i, 1), Sign(i, 2), Sign(i, 3));
-        return vertices;
-    }
-
-    private static Vec3[] BuildCubeVertices()
-    {
-        var vertices = new Vec3[8];
-        for (int i = 0; i < vertices.Length; i++)
-            vertices[i] = new Vec3(Sign(i, 0), Sign(i, 1), Sign(i, 2));
         return vertices;
     }
 
